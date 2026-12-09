@@ -18,6 +18,7 @@ could be run under the account of the process which calls listen().
 
 logging.config.listen provides the ability to verify bytes received
 across the socket with signature verification or encryption/decryption.
+Passing ``verify=None`` leaves verification disabled and is also reported.
 
 :Example:
 
@@ -48,7 +49,10 @@ from bandit.core import test_properties as test
 def logging_config_insecure_listen(context):
     if (
         context.call_function_name_qual == "logging.config.listen"
-        and "verify" not in context.call_keywords
+        and (
+            "verify" not in context.call_keywords
+            or context.get_call_arg_value("verify") == "None"
+        )
     ):
         return bandit.Issue(
             severity=bandit.MEDIUM,

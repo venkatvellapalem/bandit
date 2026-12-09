@@ -109,6 +109,13 @@ class FunctionalTests(testtools.TestCase):
                         expected = expect["issues"][criteria][rank]
                     self.assertEqual(expected, m["_totals"][label])
 
+    def test_logging_config_insecure_listen(self):
+        expect = {
+            "SEVERITY": {"UNDEFINED": 0, "LOW": 0, "MEDIUM": 3, "HIGH": 0},
+            "CONFIDENCE": {"UNDEFINED": 0, "LOW": 0, "MEDIUM": 0, "HIGH": 3},
+        }
+        self.check_example("logging_config_insecure_listen.py", expect)
+
     def test_binding(self):
         """Test the bind-to-0.0.0.0 example."""
         expect = {
